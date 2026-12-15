@@ -1421,3 +1421,26 @@ body[data-theme="retro"] .achievement-card:hover {
   }
 }
 
+
+/* v10: analytics project window, using the original retro palette */
+.build-items a {padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.analytics-feature {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+body[data-theme="retro"] .analytics-feature .featured-project-main::before {content:'customer_retention.exe';}
+.analytics-metrics strong {font-family:var(--font-heading);font-size:clamp(1.2rem,2.2vw,1.8rem);display:block;line-height:1.1;}
+.analytics-metrics span {font-size:.7rem;letter-spacing:0;}
+.analytics-note,.preview-caption {font-size:.76rem;color:var(--muted);margin:16px 0;}
+.analytics-visual {padding:22px;}
+.dashboard-window {border:2px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:var(--shadow);background:var(--panel-2);}
+.dashboard-caption {display:flex;justify-content:space-between;gap:8px;background:var(--accent);border-bottom:2px solid var(--line);padding:8px 10px;font-size:.75rem;font-weight:700;}
+#dashboard-preview {width:100%;height:auto;aspect-ratio:1.76;object-fit:contain;background:#eef3f7;}
+.dashboard-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px;}
+.dashboard-tabs button {border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:3px;padding:7px 2px;font-size:.68rem;cursor:pointer;}
+.dashboard-tabs button[aria-pressed="true"] {background:var(--accent);font-weight:700;}
+.mini-retrieval {margin:12px 0 20px;}
+.mini-retrieval .visual-node,.mini-retrieval .retrieval-pair>div {padding:8px;}
+.mini-retrieval .visual-arrow {padding:2px;}
+/* Keep content accessible when JavaScript is unavailable. */
+.reveal {opacity:1;transform:none;} .js-ready .reveal:not(.visible) {opacity:0;transform:translateY(16px);}
+@media(max-width:960px){.analytics-feature{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:540px){.analytics-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.analytics-visual{padding:14px;}.dashboard-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}.hero-name .typewriter-line{max-width:100%;}.hero-name .typewriter-text{font-size:inherit;}}
+@media(prefers-reduced-motion:reduce){.js-ready .reveal:not(.visible){opacity:1;transform:none;}}

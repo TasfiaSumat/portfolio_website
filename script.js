@@ -56,6 +56,13 @@ function startNameTypewriter() {
 startNameTypewriter();
 
 const projectDetails = {
+  retention: {
+    eyebrow: 'Data analytics / Business intelligence',
+    title: 'Customer Retention & Churn Analysis',
+    intro: 'An AI-assisted case study using the IBM Telco public sample to explore churn and retention decisions.',
+    bullets: ['7,043 customer records analysed using a relational SQL model.', 'Month-to-month customers show 42.71% churn versus 2.83% for two-year contracts.', 'Logistic regression achieved 0.844 ROC-AUC on a held-out snapshot test set.', 'Power BI and Plotly reports cover churn, risk segments and assumption-based campaign economics.', 'The data are a public sample, not longitudinal evidence; associations are not causal.'],
+    tech: ['Python', 'SQL', 'Power BI', 'DAX', 'Scikit-learn', 'Plotly']
+  },
   legal: {
     eyebrow: 'AI / NLP / Information Retrieval',
     title: 'Multilingual Legal Information Retrieval & RAG System',
@@ -147,6 +154,7 @@ const sections = [...document.querySelectorAll('main section[id]')];
 const navAnchors = [...document.querySelectorAll('.nav-links a')];
 
 if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js-ready');
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -218,3 +226,13 @@ if ('IntersectionObserver' in window) {
   });
 
 })();
+
+const previewDescriptions = {executive_overview:'Executive overview with churn KPIs and contract comparisons',customer_segments:'Customer segmentation by payment method, support and security',campaign_economics:'Retention campaign financial scenario comparison',model_evaluation:'Holdout logistic regression evaluation and risk deciles'};
+document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => {
+ const key=button.dataset.preview;
+ if (!Object.hasOwn(previewDescriptions,key)) return;
+ const path=`./assets/projects/retention/${key}.png`;
+ const img=document.getElementById('dashboard-preview'); img.src=path; img.alt=previewDescriptions[key];
+ document.getElementById('dashboard-image-link').href=path;
+ document.querySelectorAll('[data-preview]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+}));
