@@ -1,6 +1,3 @@
-# Portfolio website
+# Portfolio layout update
 
-Retro desktop portfolio. Static HTML, CSS and JavaScript.
-
-## Update existing site
-Copy the contents of this folder over your existing website source, merging the assets folder. Keep your existing `image/`, `assets/icons/` and `assets/cursors/` folders; they were not supplied with this update. The new analytics screenshots and CV are included. Run `python -m http.server 8000` from the site root for a local preview. Push to the connected Netlify repository or upload the complete merged site to Netlify.
+Copy index.html, styles.css and script.js into the existing website root. Merge assets (do not delete existing icons, cursor or portrait). Dashboard images are named 1.png through 4.png. The three projects are independent two-column windows on desktop and stack on mobile. About uses a single panel with integrated achievements.

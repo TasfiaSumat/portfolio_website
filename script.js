@@ -227,7 +227,7 @@ if ('IntersectionObserver' in window) {
 
 })();
 
-const previewDescriptions = {executive_overview:'Executive overview with churn KPIs and contract comparisons',customer_segments:'Customer segmentation by payment method, support and security',campaign_economics:'Retention campaign financial scenario comparison',model_evaluation:'Holdout logistic regression evaluation and risk deciles'};
+const previewDescriptions = {"1":'Executive overview with churn KPIs and contract comparisons',"2":'Customer segmentation by payment method, support and security',"3":'Retention campaign financial scenario comparison',"4":'Holdout logistic regression evaluation and risk deciles'};
 document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => {
  const key=button.dataset.preview;
  if (!Object.hasOwn(previewDescriptions,key)) return;

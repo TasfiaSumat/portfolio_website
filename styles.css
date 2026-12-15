@@ -1444,3 +1444,29 @@ body[data-theme="retro"] .analytics-feature .featured-project-main::before {cont
 @media(max-width:960px){.analytics-feature{grid-template-columns:minmax(0,1fr);}}
 @media(max-width:540px){.analytics-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.analytics-visual{padding:14px;}.dashboard-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}.hero-name .typewriter-line{max-width:100%;}.hero-name .typewriter-text{font-size:inherit;}}
 @media(prefers-reduced-motion:reduce){.js-ready .reveal:not(.visible){opacity:1;transform:none;}}
+
+/* v11: individual project windows and solid reading surfaces */
+body[data-theme="retro"] .heading-window,
+body[data-theme="retro"] .about-window {
+  background: var(--panel); border: 2px solid var(--line);
+  border-radius: 8px; box-shadow: var(--shadow); padding: clamp(20px, 3vw, 34px);
+}
+.heading-window {align-items:center;}
+.heading-window > p, .about-window .about-copy p {color:var(--text);}
+.about-window .about-layout {align-items:start;}
+.about-window .section-heading {margin-bottom:0;}
+.about-window .achievement-grid {margin-top:26px; padding-top:24px; border-top:2px solid var(--line); gap:0;}
+body[data-theme="retro"] .about-window .achievement-card {border:0;border-radius:0;box-shadow:none;background:transparent;min-height:0;padding:12px 18px;}
+body[data-theme="retro"] .about-window .achievement-card + .achievement-card {border-left:1px dashed var(--line);}
+body[data-theme="retro"] .about-window .achievement-card:hover {transform:none;box-shadow:none;}
+#projects > .featured-project + .featured-project {margin-top:24px;}
+#projects > .featured-project {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+body[data-theme="retro"] .legal-feature .featured-project-main::before {content:'legal_retrieval.exe';background:var(--accent);}
+body[data-theme="retro"] .vision-feature .featured-project-main::before {content:'object_detection.exe';background:var(--accent-soft);}
+.research-visual .mini-retrieval,.research-flow {width:100%;margin:0;}
+.research-methods {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.research-methods > div {border:2px solid var(--line);border-radius:5px;background:var(--panel-2);padding:8px 12px;font-size:.85rem;}
+.research-visual .visual-node {overflow-wrap:anywhere;}
+.preview-caption {background:var(--panel-2);border:1px solid var(--line-soft);padding:8px 12px;border-radius:4px;color:var(--text);}
+@media(max-width:960px){#projects > .featured-project {grid-template-columns:minmax(0,1fr);}}
+@media(max-width:780px){.about-window .achievement-grid {grid-template-columns:1fr;}.about-window .achievement-card + .achievement-card {border-left:0!important;border-top:1px dashed var(--line)!important;}}
