@@ -2400,3 +2400,9 @@ body[data-theme="retro"] #skills .tb-card h3 { color: #472c2d; font-weight: 700;
   #skills .tb-card:hover { box-shadow: 5px 7px 0 rgba(71,44,45,.22); }
   #skills .tb-chip:hover { background: #fff; border-color: #72504a; }
 }
+
+/* Static toolbox header; cards remain permanently visible. */
+#skills .tb-trigger, #skills .tb-trigger:hover { cursor: default; background: #67bab5; box-shadow: 5px 5px 0 rgba(71,44,45,.22); }
+#skills .tb-panel { height: auto; overflow: visible; }
+#skills .tb-lid { transform: translateY(-2px) rotate(-12deg); }
+@media (prefers-reduced-motion: reduce) { #skills .tb-lid { transform: none !important; } }

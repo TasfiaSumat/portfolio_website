@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Silkscreen:wght@400;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-  <link href="./styles.css?v=12" rel="stylesheet"/>
+  <link href="./styles.css?v=13" rel="stylesheet"/>
 
  </head>
  <body data-theme="retro">
@@ -588,18 +588,17 @@
    </section>
    
 <!-- Replace your existing toolbox section with this markup. -->
-<section id="skills" class="tb section container" aria-labelledby="tb-title">
+<section id="skills" class="tb tb-open section container" aria-labelledby="tb-title">
   <h2 id="tb-title" class="tb-heading">
-    <button class="tb-trigger" type="button" aria-expanded="true" aria-controls="tb-panel">
+    <span class="tb-trigger">
       <span class="tb-case" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
           <rect x="5" y="21" width="38" height="20" rx="4" fill="#dce5d1"/>
           <g class="tb-lid"><path d="M17 14V9Q17 7 20 7H28Q31 7 31 9V14"/><rect x="4" y="14" width="40" height="10" rx="3" fill="#edf1e5"/><rect x="21" y="21" width="6" height="6" rx="1" fill="#faf7ef"/></g>
         </svg>
       </span>
-      <span class="tb-title-group"><span class="tb-title">My toolbox.</span><span class="tb-hint">Explore my technical skills</span></span>
-      <span class="tb-toggle" aria-hidden="true"></span>
-    </button>
+      <span class="tb-title-group"><span class="tb-title">My toolbox.</span><span class="tb-hint">Technical skills and tools</span></span>
+    </span>
   </h2>
   <div class="tb-panel" id="tb-panel">
     <div class="tb-grid">
@@ -822,7 +821,7 @@
   </dialog>
   <div aria-live="polite" class="toast" id="toast" role="status">
   </div>
-  <script defer="" src="./script.js?v=12">
+  <script defer="" src="./script.js?v=13">
   </script>
   <!-- GSAP animation library -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
