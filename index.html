@@ -11,7 +11,8 @@
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Silkscreen:wght@400;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-  <link href="./styles.css?v=11" rel="stylesheet"/>
+  <link href="./styles.css?v=12" rel="stylesheet"/>
+
  </head>
  <body data-theme="retro">
   <a class="skip-link" href="#main">
@@ -139,108 +140,165 @@
    </section>
 
    
+
 <section id="about" class="section container">
 
-  <div class="about-window reveal">
+    <div class="about-window reveal">
 
-    <!-- Retro window title bar -->
-    <div class="about-titlebar">
-      <span>about_me.txt</span>
-      <span class="about-window-controls" aria-hidden="true">
-        — □ ×
-      </span>
+        <!-- Retro window title bar -->
+        <div class="about-titlebar">
+            <span>about_me.txt</span>
+
+            <span class="about-window-controls"
+                  aria-hidden="true">
+                — □ ×
+            </span>
+        </div>
+
+        <div class="about-window-body">
+
+            <!-- Personal introduction -->
+            <div class="about-intro">
+
+                <h2>A little about me.</h2>
+
+                <p>
+                    I'm a Computer Science and Engineering
+                    graduate from East West University with
+                    an interest in finding patterns, solving
+                    problems and understanding how technology
+                    works beyond the classroom.
+                </p>
+
+                <p>
+                    I enjoy working with data, exploring new
+                    technologies and learning through hands-on
+                    projects. Outside my analytics projects,
+                    I'm exploring networking and
+                    resource-constrained IoT through my work
+                    as a Research Assistant at
+
+                    <a href="https://dhmairg.net/"
+                       target="_blank"
+                       rel="noopener noreferrer">DHMAI-NetRG.</a>
+                </p>
+
+            </div>
+
+            <div class="about-divider"></div>
+
+            <!-- Education -->
+            <div class="about-degree">
+
+                <svg class="about-degree-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="m22 10-10-5L2 10l10 5 10-5Z"/>
+                    <path d="M6 12v5c3 4 9 4 12 0v-5"/>
+                    <path d="M22 10v6"/>
+
+                </svg>
+
+                <div class="about-degree-text">
+                    <h3>
+                        B.Sc. in Computer Science &amp; Engineering
+                    </h3>
+
+                    <p>East West University · 2022–2026</p>
+                </div>
+
+            </div>
+
+            <!-- Academic achievements -->
+            <div class="about-achievements">
+
+                <!-- CGPA -->
+                <div class="about-stat">
+
+                    <svg class="about-icon"
+                         xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M5 20v-4"/>
+                        <path d="M12 20V9"/>
+                        <path d="M19 20V3"/>
+
+                    </svg>
+
+                    <h3>3.83 / 4.00</h3>
+                    <p>Undergraduate CGPA</p>
+
+                </div>
+
+                <!-- Scholarship -->
+                <div class="about-stat">
+
+                    <svg class="about-icon"
+                         xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="8" r="6"/>
+                        <path d="m8.2 12.8-2.2 9.2
+                                 6-3 6 3-2.2-9.2"/>
+
+                    </svg>
+
+                    <h3>100%</h3>
+                    <p>Tuition scholarship for 4 years</p>
+
+                </div>
+
+                <!-- Academic recognition -->
+                <div class="about-stat">
+
+                    <svg class="about-icon"
+                         xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M7.5 14 3 5l2-3h14l2 3-4.5 9"/>
+                        <path d="M5 2l7 11 7-11"/>
+                        <path d="M6 7h12"/>
+                        <circle cx="12" cy="17" r="5"/>
+                        <path d="M12 15v4"/>
+
+                    </svg>
+
+                    <h3>Dean’s &amp; Merit</h3>
+                    <p>Academic recognition</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="about-window-body">
-
-      <!-- Introduction -->
-      <div class="about-intro">
-        <h2>A little about me.</h2>
-
-        <p>
-          Curious about data, technology and research.
-          Currently a Research Assistant at
-          <a href="https://dhmairg.net/"
-             target="_blank"
-             rel="noopener noreferrer">DHMAI-NetRG.</a>
-        </p>
-      </div>
-
-      <div class="about-divider"></div>
-
-      <!-- Academic achievements -->
-      <div class="about-achievements">
-
-        <!-- Graduation icon -->
-        <div class="about-stat">
-
-          <svg class="about-icon"
-               xmlns="http://www.w3.org/2000/svg"
-               viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="1.8"
-               stroke-linecap="round"
-               stroke-linejoin="round"
-               aria-hidden="true">
-            <path d="M22 10 12 5 2 10l10 5 10-5Z"/>
-            <path d="M6 12v5c3 4 9 4 12 0v-5"/>
-            <path d="M22 10v6"/>
-          </svg>
-
-          <h3>3.83 / 4.00</h3>
-          <p>Undergraduate CGPA</p>
-
-        </div>
-
-        <!-- Scholarship icon -->
-        <div class="about-stat">
-
-          <svg class="about-icon"
-               xmlns="http://www.w3.org/2000/svg"
-               viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="1.8"
-               stroke-linecap="round"
-               stroke-linejoin="round"
-               aria-hidden="true">
-            <circle cx="12" cy="8" r="6"/>
-            <path d="m8.2 12.8-2.2 9.2 6-3 6 3-2.2-9.2"/>
-          </svg>
-
-          <h3>100% Scholarship</h3>
-          <p>Full tuition waiver for 4 years</p>
-
-        </div>
-
-        <!-- Academic medal icon -->
-        <div class="about-stat">
-
-          <svg class="about-icon"
-               xmlns="http://www.w3.org/2000/svg"
-               viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="1.8"
-               stroke-linecap="round"
-               stroke-linejoin="round"
-               aria-hidden="true">
-            <path d="M7.5 14 3 5l2-3h14l2 3-4.5 9"/>
-            <path d="M5 2l7 11 7-11"/>
-            <path d="M6 7h12"/>
-            <circle cx="12" cy="17" r="5"/>
-            <path d="M12 15v4"/>
-          </svg>
-
-          <h3>Dean's &amp; Merit</h3>
-          <p>Academic recognition</p>
-
-        </div>
-
-      </div>
-    </div>
-  </div>
 </section>
 
    <section class="section container" id="projects">
@@ -528,364 +586,152 @@
      </div>
     </article>
    </section>
-   <section class="section section-band" id="skills">
-    <div class="container">
-     <div class="section-kicker reveal">
-      <span>
-       03
+   
+<!-- Replace your existing toolbox section with this markup. -->
+<section id="skills" class="tb section container" aria-labelledby="tb-title">
+  <h2 id="tb-title" class="tb-heading">
+    <button class="tb-trigger" type="button" aria-expanded="true" aria-controls="tb-panel">
+      <span class="tb-case" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <rect x="5" y="21" width="38" height="20" rx="4" fill="#dce5d1"/>
+          <g class="tb-lid"><path d="M17 14V9Q17 7 20 7H28Q31 7 31 9V14"/><rect x="4" y="14" width="40" height="10" rx="3" fill="#edf1e5"/><rect x="21" y="21" width="6" height="6" rx="1" fill="#faf7ef"/></g>
+        </svg>
       </span>
-      <img alt="" aria-hidden="true" class="pixel-icon section-icon" height="22" src="./assets/icons/terminal.svg" width="22"/>
-      <p>
-       Skills
-      </p>
-     </div>
-     <div class="section-heading split-heading reveal heading-window">
-      <h2>
-       My toolbox.
-      </h2>
-      <p>
-       Tools from my coursework, research and portfolio projects.
-      </p>
-     </div>
-     <div class="skills-grid">
-      <article class="skill-card reveal">
-       <div class="skill-head">
-        <span class="skill-head-title">
-         <img alt="" aria-hidden="true" class="pixel-icon pixel-icon-sm" height="22" src="./assets/icons/database.svg" width="22"/>
-         Data &amp; Analytics
-        </span>
-        <b>
-         01
-        </b>
-       </div>
-       <h3>
-        From raw tables to useful insights.
-       </h3>
-       <div class="skill-tags">
-        <span>
-         Excel
-        </span>
-        <span>
-         Power BI
-        </span>
-        <span>
-         SQL
-        </span>
-        <span>
-         Python
-        </span>
-       </div>
+      <span class="tb-title-group"><span class="tb-title">My toolbox.</span><span class="tb-hint">Explore my technical skills</span></span>
+      <span class="tb-toggle" aria-hidden="true"></span>
+    </button>
+  </h2>
+  <div class="tb-panel" id="tb-panel">
+    <div class="tb-grid">
+      <article class="tb-card" style="--tb-color:#e7eddf">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 17v-5m5 5V7m5 10v-8"/></svg>Data &amp; Analytics</h3>
+        <div class="tb-chips">
+          <span class="tb-chip"><img src="https://img.icons8.com/color/48/microsoft-excel-2019.png" alt="" width="18" height="18">Excel</span>
+          <span class="tb-chip"><img src="https://img.icons8.com/color/48/power-bi.png" alt="" width="18" height="18">Power BI</span>
+          <span class="tb-chip" data-logo="pandas">pandas</span><span class="tb-chip" data-logo="numpy">NumPy</span>
+        </div>
       </article>
-      <article class="skill-card reveal">
-       <div class="skill-head">
-        <span class="skill-head-title">
-         <img alt="" aria-hidden="true" class="pixel-icon pixel-icon-sm" height="22" src="./assets/icons/chip.svg" width="22"/>
-         Machine Learning
-        </span>
-        <b>
-         02
-        </b>
-       </div>
-       <h3>
-        Modeling, experimentation, and evaluation.
-       </h3>
-       <div class="skill-tags">
-        <span>
-         PyTorch
-        </span>
-        <span>
-         Scikit-learn
-        </span>
-        <span>
-         Deep
-                Learning
-        </span>
-        <span>
-         Transfer Learning
-        </span>
-       </div>
+      <article class="tb-card" style="--tb-color:#eee5f4">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>Machine Learning</h3>
+        <div class="tb-chips"><span class="tb-chip" data-logo="pytorch">PyTorch</span><span class="tb-chip" data-logo="scikitlearn">Scikit-learn</span></div>
       </article>
-      <article class="skill-card reveal">
-       <div class="skill-head">
-        <span class="skill-head-title">
-         <img alt="" aria-hidden="true" class="pixel-icon pixel-icon-sm" height="22" src="./assets/icons/search.svg" width="22"/>
-         NLP &amp; Retrieval
-        </span>
-        <b>
-         03
-        </b>
-       </div>
-       <h3>
-        Search and generation across languages.
-       </h3>
-       <div class="skill-tags">
-        <span>
-         RAG
-        </span>
-        <span>
-         BGE-M3
-        </span>
-        <span>
-         FAISS
-        </span>
-        <span>
-         BM25
-        </span>
-        <span>
-         LLMs
-        </span>
-       </div>
+      <article class="tb-card" style="--tb-color:#f5e7da">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v6M7 7h7m-7 4h5m6 7 4 4"/><circle cx="16" cy="16" r="4"/></svg>NLP &amp; Retrieval</h3>
+        <div class="tb-chips"><span class="tb-chip"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" width="18" height="18">Hugging Face</span><span class="tb-chip">FAISS</span><span class="tb-chip">BGE-M3</span><span class="tb-chip" title="Best Matching 25">BM25</span><span class="tb-chip" title="Retrieval-Augmented Generation">RAG</span></div>
       </article>
-      <article class="skill-card reveal">
-       <div class="skill-head">
-        <span class="skill-head-title">
-         <img alt="" aria-hidden="true" class="pixel-icon pixel-icon-sm" height="22" src="./assets/icons/terminal.svg" width="22"/>
-         Computer Vision
-        </span>
-        <b>
-         04
-        </b>
-       </div>
-       <h3>
-        Representation learning and object detection.
-       </h3>
-       <div class="skill-tags">
-        <span>
-         YOLO
-        </span>
-        <span>
-         RF-DETR
-        </span>
-        <span>
-         DINOv3
-        </span>
-        <span>
-         CNNs
-        </span>
-        <span>
-         Vision Transformers
-        </span>
-       </div>
+      <article class="tb-card" style="--tb-color:#e1eaf1">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M4 12q8-9 16 0-8 9-16 0Z"/><circle cx="12" cy="12" r="3"/></svg>Computer Vision</h3>
+        <div class="tb-chips"><span class="tb-chip">YOLO</span><span class="tb-chip" data-logo="opencv">OpenCV</span><span class="tb-chip">RF-DETR</span><span class="tb-chip">DINOv3</span></div>
       </article>
-     </div>
-     <div class="language-strip reveal">
-      <span>
-       Programming
-      </span>
-      <div>
-       <b>
-        Python
-       </b>
-       <b>
-        SQL
-       </b>
-       <b>
-        Java
-       </b>
-       <b>
-        C
-       </b>
-       <b>
-        C++
-       </b>
-      </div>
-     </div>
+      <article class="tb-card tb-network" style="--tb-color:#f3ebd5">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M12 8v4H5v4m7-4h7v4"/></svg>Networking &amp; Simulation</h3>
+        <div class="tb-chips"><span class="tb-chip" title="Information-Centric Networking">ICN</span><span class="tb-chip" title="Delay-Tolerant Networking">DTN</span><span class="tb-chip" title="Opportunistic Network Environment Simulator">The ONE Simulator</span></div>
+        <p class="tb-learning">Currently exploring</p>
+        <svg class="tb-network-art" viewBox="0 0 120 65" aria-hidden="true"><path d="M6 55L35 15L74 43L112 9M6 55L74 43M35 15L112 9" fill="none" stroke="#a69770" stroke-dasharray="3 4"/><g fill="#c0b18b"><circle cx="6" cy="55" r="3"/><circle cx="35" cy="15" r="4"/><circle cx="74" cy="43" r="4"/><circle cx="112" cy="9" r="3"/></g><circle class="tb-packet" r="3" fill="#688967"/></svg>
+      </article>
+      <article class="tb-card" style="--tb-color:#e8e9e0">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Programming</h3>
+        <div class="tb-chips"><span class="tb-chip" data-logo="python">Python</span><span class="tb-chip"><svg class="tb-sql" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>SQL</span><span class="tb-chip" data-logo="java">Java</span><span class="tb-chip" data-logo="c">C</span><span class="tb-chip" data-logo="cplusplus">C++</span></div>
+      </article>
     </div>
-   </section>
-   <section class="section container" id="experience">
-    <div class="section-kicker reveal">
-     <span>
-      04
-     </span>
-     <img alt="" aria-hidden="true" class="pixel-icon section-icon" height="22" src="./assets/icons/floppy.svg" width="22"/>
-     <p>
-      Experience
-     </p>
-    </div>
-    <div class="section-heading split-heading reveal heading-window">
-     <h2>
-      Where I’ve worked.
-     </h2>
-    </div>
-    <div class="timeline">
-        <article class="timeline-item reveal">
-  <div class="timeline-marker">
-    <span></span>
   </div>
+</section>
 
-  <div class="timeline-meta">
-    <strong>Sep 2026 – Present</strong>
-    <span>East West University</span>
+  <section id="experience" class="section container">
+  <div class="career-window">
+    <div class="career-bar"><span>experience_history.log</span><span aria-hidden="true">— □ ×</span></div>
+    <div class="career-body">
+      <div class="career-track">
+        <div class="career-rail" aria-hidden="true"><div class="career-progress"></div></div>
+        <article class="career-entry" style="--tone:#EDA879;--surface:#F9DFCB;--ink:#824322">
+          <div class="career-date">Mar–Sep 2023</div><div class="career-dot" aria-hidden="true"></div><div class="career-stem" aria-hidden="true"></div>
+          <div class="career-card">
+            <div class="career-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+            <div class="career-category">Professional</div><h3>Junior Engagement Officer</h3><div class="career-org">X-Marketing Agency</div>
+            <p>Supported promotional and advertising activities for client companies, contributing to brand visibility and audience engagement.</p>
+          </div>
+        </article>
+        <article class="career-entry" style="--tone:#EFC55D;--surface:#FFF1CC;--ink:#795718">
+          <div class="career-date">Oct 2025 – Aug 2026</div><div class="career-dot" aria-hidden="true"></div><div class="career-stem" aria-hidden="true"></div>
+          <div class="career-card">
+            <div class="career-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 10-10-5L2 10l10 5 10-5ZM6 12v5c3 4 9 4 12 0v-5M22 10v6"/></svg></div>
+            <div class="career-category">Academic</div><h3>Undergraduate Teaching Assistant — CSE</h3><div class="career-org">East West University</div>
+            <p>Assisted laboratory and tutorial sessions and supported students with technical concepts, assignments, and assessments.</p>
+          </div>
+        </article>
+        <article class="career-entry career-current" style="--tone:#67BAB5;--surface:#D9EEE5;--ink:#275F59">
+          <div class="career-date">Sep 2026 – Present</div><div class="career-dot" aria-hidden="true"></div><div class="career-stem" aria-hidden="true"></div>
+          <div class="career-card">
+            <div class="career-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/></svg></div>
+            <div class="career-category">Research</div><h3>Research Assistant</h3><div class="career-org">East West University</div>
+            <p>Working with the <a href="https://dhmairg.net/" target="_blank" rel="noopener noreferrer">DHMAI Network Research Group</a> under the supervision of Dr. Hasan Mahmood Aminul Islam. Contributing to literature reviews and research manuscript preparation in resource-constrained IoT and networking.</p>
+          </div>
+        </article>
+      </div>
+      <div class="career-footer"><span>2023 — Present</span></div>
+    </div>
   </div>
+</section>
 
-  <div class="timeline-content">
-    <span class="role-label">Research</span>
-
-    <h3>Research Assistant</h3>
-
-    <p>
-      Working with the
-      <a href="https://dhmairg.net/"
-         target="_blank"
-         rel="noopener noreferrer"
-         style="font-weight: 600; text-decoration: underline;">
-        DHMAI Network Research Group
-      </a>
-      under the supervision of Dr. Hasan Mahmood Aminul Islam.
-      Contributing to literature reviews and research manuscript
-      preparation in resource-constrained IoT and networking.
-    </p>
+   <section id="research" class="section section-band research-spread" aria-labelledby="research-spread-title">
+  <div class="container rs-inner">
+    <div class="section-kicker rs-kicker">
+      <span>05</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <p>Research interests</p>
+    </div>
+    <div class="rs-scene">
+      <header class="rs-heading">
+        <h2 id="research-spread-title">What I like working on.</h2>
+        <p>Research &amp; exploration</p>
+      </header>
+      <div class="rs-deck">
+        <article class="rs-card rs-legal">
+          <div class="rs-face">
+            <div class="rs-card-top"><span>01</span><span>NLP</span></div>
+            <svg class="rs-art" viewBox="0 0 120 90" aria-hidden="true">
+              <rect x="28" y="12" width="53" height="65" rx="4" fill="#fff0df"/><path d="M39 27h30M39 35h30M39 43h18M39 51h23M39 59h14" opacity=".55"/><circle cx="80" cy="59" r="15" fill="#eda879"/><circle cx="80" cy="59" r="10"/><path d="m91 70 12 12" stroke-width="4"/><path d="M16 18v12M10 24h12M96 10v8M92 14h8" opacity=".5"/>
+            </svg>
+            <h3>Legal AI &amp; NLP</h3>
+            <p>Language systems for legal information and evidence.</p>
+          </div>
+        </article>
+        <article class="rs-card rs-retrieval">
+          <div class="rs-face">
+            <div class="rs-card-top"><span>02</span><span>IR</span></div>
+            <svg class="rs-art" viewBox="0 0 120 90" aria-hidden="true">
+              <circle cx="60" cy="45" r="32" fill="#eee5f4"/><ellipse cx="60" cy="45" rx="15" ry="32"/><path d="M28 45h64M34 29h52M34 61h52" opacity=".6"/><rect x="6" y="17" width="31" height="20" rx="4" fill="#fff0df"/><text x="21" y="31" font-size="10" text-anchor="middle" stroke="none" fill="#472c2d">EN</text><rect x="83" y="52" width="31" height="20" rx="4" fill="#fff0df"/><text x="98" y="66" font-size="10" text-anchor="middle" stroke="none" fill="#472c2d">BN</text>
+            </svg>
+            <h3>Information Retrieval</h3>
+            <p>Multilingual search and relevant evidence retrieval.</p>
+          </div>
+        </article>
+        <article class="rs-card rs-vision">
+          <div class="rs-face">
+            <div class="rs-card-top"><span>03</span><span>CV / SSL</span></div>
+            <svg class="rs-art" viewBox="0 0 120 90" aria-hidden="true">
+              <rect x="16" y="12" width="88" height="66" rx="5" fill="#e7f2df"/><circle cx="81" cy="28" r="8" fill="#efc55d"/><path d="m17 67 29-32 22 24 15-17 20 25" fill="#85c879"/><rect x="29" y="25" width="37" height="40" stroke-dasharray="4 3"/><rect x="73" y="17" width="19" height="22" stroke-dasharray="3 2"/><path d="M9 24V6h18M93 6h18v18M9 66v18h18M93 84h18V66"/>
+            </svg>
+            <h3>Computer Vision &amp; SSL</h3>
+            <p>Representation learning, feature transfer and object detection.</p>
+          </div>
+        </article>
+        <article class="rs-card rs-network">
+          <div class="rs-face">
+            <div class="rs-card-top"><span>04</span><span>NETWORKS</span></div>
+            <svg class="rs-art" viewBox="0 0 120 90" aria-hidden="true">
+              <path d="M20 20 60 10 98 26 84 68 40 77 20 20 84 68M60 10 40 77M20 20 98 26M40 77 98 26" stroke-dasharray="4 3" opacity=".65"/><g fill="#fff0df"><circle cx="20" cy="20" r="7"/><circle cx="60" cy="10" r="7"/><circle cx="98" cy="26" r="7"/><circle cx="84" cy="68" r="7"/><circle cx="40" cy="77" r="7"/></g><circle cx="60" cy="44" r="12" fill="#67bab5"/><path d="M54 44h12M60 38v12"/>
+            </svg>
+            <h3>Networking &amp; IoT</h3>
+            <p>ICN, DTN and resource-constrained networks.</p>
+          </div>
+        </article>
+      </div>
+      <div class="rs-footer" aria-hidden="true"><span>Research interests</span><span>01 — 04</span></div>
+    </div>
   </div>
-</article>
-     <article class="timeline-item reveal">
-      <div class="timeline-marker">
-       <span>
-       </span>
-      </div>
-      <div class="timeline-meta">
-       <strong>
-        Oct 2025 – Aug 2026
-       </strong>
-       <span>
-        East West University
-       </span>
-      </div>
-      <div class="timeline-content">
-       <span class="role-label">
-        Academic
-       </span>
-       <h3>
-        Undergraduate Teaching Assistant — CSE
-       </h3>
-       <p>
-        Assisted laboratory and tutorial sessions and supported students with technical concepts, assignments,
-              and assessments.
-       </p>
-      </div>
-     </article>
-     <article class="timeline-item reveal">
-      <div class="timeline-marker">
-       <span>
-       </span>
-      </div>
-      <div class="timeline-meta">
-       <strong>
-        Mar–Sep 2023
-       </strong>
-       <span>
-        X-Marketing Agency
-       </span>
-      </div>
-      <div class="timeline-content">
-       <span class="role-label">
-        Professional
-       </span>
-       <h3>
-        Junior Engagement Officer
-       </h3>
-       <p>
-        Supported promotional and advertising activities for client companies, contributing to brand visibility
-              and audience engagement.
-       </p>
-      </div>
-     </article>
-    </div>
-   </section>
-   <section class="section education-section">
-    <div class="container">
-     <div class="education-panel reveal">
-      <div>
-       <span class="micro-label micro-label-icon">
-        <img alt="" aria-hidden="true" class="pixel-icon pixel-icon-sm" height="22" src="./assets/icons/document.svg" width="22"/>
-        EDUCATION
-       </span>
-       <h2>
-        B.Sc. in Computer Science &amp; Engineering
-       </h2>
-       <p>
-        East West University (2022–2026)
-       </p>
-      </div>
-      <div class="education-stat">
-       <span>
-        CGPA
-       </span>
-       <strong>
-        3.83
-       </strong>
-       <small>
-        out of 4.00
-       </small>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section class="section section-band" id="research">
-    <div class="container">
-     <div class="section-kicker reveal">
-      <span>
-       05
-      </span>
-      <img alt="" aria-hidden="true" class="pixel-icon section-icon" height="22" src="./assets/icons/search.svg" width="22"/>
-      <p>
-       Research interests
-      </p>
-     </div>
-     <div class="interest-layout">
-      <div class="section-heading reveal heading-window">
-       <h2>
-        Questions I like working on.
-       </h2>
-      </div>
-      <div class="interest-grid">
-       <article class="interest-card reveal">
-        <span>
-         01
-        </span>
-        <h3>
-         Legal AI &amp; Legal NLP
-        </h3>
-        <p>
-         Retrieval and language systems for legal information.
-        </p>
-       </article>
-       <article class="interest-card reveal">
-        <span>
-         02
-        </span>
-        <h3>
-         Multilingual Retrieval
-        </h3>
-        <p>
-         Finding evidence across languages and representations.
-        </p>
-       </article>
-       <article class="interest-card reveal">
-        <span>
-         03
-        </span>
-        <h3>
-         Self-Supervised Learning
-        </h3>
-        <p>
-         Feature learning and transfer for downstream tasks.
-        </p>
-       </article>
-       <article class="interest-card reveal">
-        <span>
-         04
-        </span>
-        <h3>
-         Computer Vision
-        </h3>
-        <p>
-         Object detection, representation learning, and vision models.
-        </p>
-       </article>
-      </div>
-     </div>
-    </div>
-   </section>
+</section>
+
    <section class="section container contact-section" id="contact">
     <div class="contact-card reveal">
      <div class="contact-copy">
@@ -976,7 +822,12 @@
   </dialog>
   <div aria-live="polite" class="toast" id="toast" role="status">
   </div>
-  <script defer="" src="./script.js?v=11">
+  <script defer="" src="./script.js?v=12">
   </script>
+  <!-- GSAP animation library -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<!-- Interactive toolbox -->
+
  </body>
 </html>

@@ -1,0 +1,35 @@
+/* All selectors scoped to the toolbox. */
+.tb{--tb-ink:#36392f;--tb-muted:#747d6c;--tb-ease:cubic-bezier(.22,1,.36,1);color:var(--tb-ink);width:100%;box-sizing:border-box}
+.tb *, .tb *::before,.tb *::after{box-sizing:border-box}
+.tb .tb-heading{margin:0;padding:0;font:inherit}
+.tb .tb-trigger{appearance:none;display:flex;align-items:center;gap:14px;width:100%;padding:16px 20px;border:1px solid #dcded1;border-radius:14px;background:#edece1;color:inherit;text-align:left;font:inherit;cursor:pointer;transition:background .25s,box-shadow .25s}
+.tb .tb-trigger:hover{background:#e7eadc;box-shadow:0 5px 16px #303a230c}
+.tb .tb-trigger:focus-visible{outline:2px solid #738263;outline-offset:4px}
+.tb .tb-case{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;color:#77836b;background:#faf7ef;border-radius:10px}
+.tb .tb-case svg{width:36px;height:36px;overflow:visible}
+.tb .tb-lid{transform-box:fill-box;transform-origin:left bottom}
+.tb .tb-title-group{display:grid;gap:4px;min-width:0}
+.tb .tb-title{font-family:Georgia,serif;font-size:clamp(24px,3vw,32px);font-weight:500;line-height:1.1}
+.tb .tb-hint{font-size:12px;font-weight:400;color:#707467}
+.tb .tb-toggle{width:20px;height:20px;position:relative;margin-left:auto;flex:0 0 20px;transition:transform .35s var(--tb-ease)}
+.tb .tb-toggle::before,.tb .tb-toggle::after{content:"";position:absolute;left:2px;top:9px;width:16px;height:2px;background:#77836b;border-radius:2px}
+.tb .tb-toggle::after{transform:rotate(90deg)}
+.tb .tb-trigger[aria-expanded="true"] .tb-toggle{transform:rotate(45deg)}
+.tb .tb-panel{height:auto;overflow:hidden}
+.tb .tb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 2px 10px}
+.tb .tb-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #00000009;border-radius:13px;background:var(--tb-color);padding:18px;min-width:0;min-height:116px;transition:translate .25s var(--tb-ease),box-shadow .25s}
+.tb .tb-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at var(--tb-x,50%) var(--tb-y,50%),#ffffff75,transparent 65%);opacity:0;transition:opacity .25s}
+.tb .tb-card h3{display:flex;align-items:center;gap:9px;margin:0 0 13px;font-family:inherit;font-size:14px;line-height:1.3;font-weight:600;color:inherit}
+.tb .tb-card h3 svg{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:var(--tb-muted);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.tb .tb-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:relative;z-index:1}
+.tb .tb-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:5px 8px;background:#ffffffb5;border:1px solid #ffffff80;border-radius:6px;font-size:12px;line-height:1.35;font-weight:400;transition:translate .2s var(--tb-ease),background .2s,box-shadow .2s;cursor:default}
+.tb .tb-chip img,.tb .tb-sql{width:18px;height:18px;flex:0 0 18px;object-fit:contain;transition:transform .2s var(--tb-ease)}
+.tb .tb-sql{fill:none;stroke:#6686aa;stroke-width:1.6;stroke-linecap:round}
+.tb .tb-learning{position:relative;z-index:1;font-size:11px;font-style:italic;color:#7e704e;margin:10px 0 0}
+.tb .tb-network-art{position:absolute;bottom:0;right:0;width:115px;height:65px;opacity:.4;pointer-events:none;z-index:-1}
+.tb .tb-packet{offset-path:path('M6 55 L35 15 L74 43 L112 9');offset-rotate:0deg;animation:tb-travel 4s linear infinite;animation-play-state:paused}
+.tb .tb-trigger[aria-expanded="true"] ~ * .tb-packet,.tb.tb-open .tb-packet{animation-play-state:running}
+@keyframes tb-travel{0%{offset-distance:0%;opacity:0}10%,90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@media(hover:hover) and (pointer:fine){.tb .tb-card:hover{translate:0 -3px;box-shadow:0 7px 15px #303a2310}.tb .tb-card:hover::before{opacity:1}.tb .tb-chip:hover{translate:0 -2px;background:white;box-shadow:0 3px 8px #0000000b}.tb .tb-chip:hover img,.tb .tb-chip:hover .tb-sql{transform:scale(1.13)}}
+@media(max-width:580px){.tb .tb-grid{grid-template-columns:1fr;gap:9px}.tb .tb-card{min-height:0;padding:15px}.tb .tb-trigger{padding:13px}}
+@media(prefers-reduced-motion:reduce){.tb *, .tb *::before,.tb *::after{animation:none!important;transition:none!important;translate:none!important;transform:none!important}.tb .tb-packet{display:none}}

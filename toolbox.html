@@ -1,0 +1,49 @@
+<!-- Replace your existing toolbox section with this markup. -->
+<section id="skills" class="tb" aria-labelledby="tb-title">
+  <h2 id="tb-title" class="tb-heading">
+    <button class="tb-trigger" type="button" aria-expanded="true" aria-controls="tb-panel">
+      <span class="tb-case" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <rect x="5" y="21" width="38" height="20" rx="4" fill="#dce5d1"/>
+          <g class="tb-lid"><path d="M17 14V9Q17 7 20 7H28Q31 7 31 9V14"/><rect x="4" y="14" width="40" height="10" rx="3" fill="#edf1e5"/><rect x="21" y="21" width="6" height="6" rx="1" fill="#faf7ef"/></g>
+        </svg>
+      </span>
+      <span class="tb-title-group"><span class="tb-title">My toolbox.</span><span class="tb-hint">Explore my technical skills</span></span>
+      <span class="tb-toggle" aria-hidden="true"></span>
+    </button>
+  </h2>
+  <div class="tb-panel" id="tb-panel">
+    <div class="tb-grid">
+      <article class="tb-card" style="--tb-color:#e7eddf">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 17v-5m5 5V7m5 10v-8"/></svg>Data &amp; Analytics</h3>
+        <div class="tb-chips">
+          <span class="tb-chip"><img src="https://img.icons8.com/color/48/microsoft-excel-2019.png" alt="" width="18" height="18">Excel</span>
+          <span class="tb-chip"><img src="https://img.icons8.com/color/48/power-bi.png" alt="" width="18" height="18">Power BI</span>
+          <span class="tb-chip" data-logo="pandas">pandas</span><span class="tb-chip" data-logo="numpy">NumPy</span>
+        </div>
+      </article>
+      <article class="tb-card" style="--tb-color:#eee5f4">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>Machine Learning</h3>
+        <div class="tb-chips"><span class="tb-chip" data-logo="pytorch">PyTorch</span><span class="tb-chip" data-logo="scikitlearn">Scikit-learn</span></div>
+      </article>
+      <article class="tb-card" style="--tb-color:#f5e7da">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v6M7 7h7m-7 4h5m6 7 4 4"/><circle cx="16" cy="16" r="4"/></svg>NLP &amp; Retrieval</h3>
+        <div class="tb-chips"><span class="tb-chip"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" width="18" height="18">Hugging Face</span><span class="tb-chip">FAISS</span><span class="tb-chip">BGE-M3</span><span class="tb-chip" title="Best Matching 25">BM25</span><span class="tb-chip" title="Retrieval-Augmented Generation">RAG</span></div>
+      </article>
+      <article class="tb-card" style="--tb-color:#e1eaf1">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M4 12q8-9 16 0-8 9-16 0Z"/><circle cx="12" cy="12" r="3"/></svg>Computer Vision</h3>
+        <div class="tb-chips"><span class="tb-chip">YOLO</span><span class="tb-chip" data-logo="opencv">OpenCV</span><span class="tb-chip">RF-DETR</span><span class="tb-chip">DINOv3</span></div>
+      </article>
+      <article class="tb-card tb-network" style="--tb-color:#f3ebd5">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M12 8v4H5v4m7-4h7v4"/></svg>Networking &amp; Simulation</h3>
+        <div class="tb-chips"><span class="tb-chip" title="Information-Centric Networking">ICN</span><span class="tb-chip" title="Delay-Tolerant Networking">DTN</span><span class="tb-chip" title="Opportunistic Network Environment Simulator">The ONE Simulator</span></div>
+        <p class="tb-learning">Currently exploring</p>
+        <svg class="tb-network-art" viewBox="0 0 120 65" aria-hidden="true"><path d="M6 55L35 15L74 43L112 9M6 55L74 43M35 15L112 9" fill="none" stroke="#a69770" stroke-dasharray="3 4"/><g fill="#c0b18b"><circle cx="6" cy="55" r="3"/><circle cx="35" cy="15" r="4"/><circle cx="74" cy="43" r="4"/><circle cx="112" cy="9" r="3"/></g><circle class="tb-packet" r="3" fill="#688967"/></svg>
+      </article>
+      <article class="tb-card" style="--tb-color:#e8e9e0">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Programming</h3>
+        <div class="tb-chips"><span class="tb-chip" data-logo="python">Python</span><span class="tb-chip"><svg class="tb-sql" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>SQL</span><span class="tb-chip" data-logo="java">Java</span><span class="tb-chip" data-logo="c">C</span><span class="tb-chip" data-logo="cplusplus">C++</span></div>
+      </article>
+    </div>
+  </div>
+</section>
