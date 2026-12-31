@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" fill="#322018">
+ <path fill="#eee4ce" d="M0 0h720v420H0z"/>
+ <text x="36" y="50" font-family="monospace" font-size="20">03 / RETENTION CAMPAIGN</text>
+ <path stroke="#3b291b" d="M36 72h648M36 235h648"/>
+ <text x="36" y="158" font-size="65" font-family="Georgia,serif" fill="#963417">Scenario estimates</text>
+ <g font-family="Arial,sans-serif" font-size="23">
+ <text x="36" y="203">Profitability depends on assumptions.</text><text x="36" y="297">Compare campaign costs with retained revenue.</text><text x="36" y="353">The IBM sample cannot establish causal effects.</text></g></svg>

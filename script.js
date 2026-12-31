@@ -1,60 +1,3 @@
-// Set after this file executes, to make loading easy to verify in DevTools.
-window.portfolioScriptLoaded = true;
-
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
-const year = document.getElementById('year');
-const toast = document.getElementById('toast');
-const projectDialog = document.getElementById('projectDialog');
-const dialogContent = document.getElementById('dialogContent');
-const dialogClose = document.getElementById('dialogClose');
-const backToTop = document.getElementById('backToTop');
-
-// Type the two-line name once per page load, then remove the blinking cursor.
-// The full text remains in HTML if scripts fail, and reduced-motion visitors
-// see the complete name immediately.
-function startNameTypewriter() {
-  const lines = [...document.querySelectorAll('.hero-name .typewriter-line')];
-  if (!lines.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const targets = lines.map(line => line.querySelector('.typewriter-text'));
-  if (targets.some(target => !target)) return;
-
-  const texts = lines.map(line => line.dataset.text || line.textContent.trim());
-  targets.forEach(target => { target.textContent = ''; });
-
-  const characterDelay = 120; // milliseconds per character
-  const pauseBetweenLines = 180;
-  const cursorPauseAtEnd = 3000;
-
-  function typeLine(lineIndex) {
-    const target = targets[lineIndex];
-    const characters = Array.from(texts[lineIndex]);
-    let position = 0;
-    target.classList.add('is-typing');
-
-    function typeNextCharacter() {
-      if (position < characters.length) {
-        target.textContent += characters[position++];
-        window.setTimeout(typeNextCharacter, characterDelay);
-        return;
-      }
-      if (lineIndex + 1 < targets.length) {
-        target.classList.remove('is-typing');
-        window.setTimeout(() => typeLine(lineIndex + 1), pauseBetweenLines);
-      } else {
-        // Animation is over: keep the full name, stop blinking entirely.
-        window.setTimeout(() => target.classList.remove('is-typing'), cursorPauseAtEnd);
-      }
-    }
-
-    typeNextCharacter();
-  }
-
-  window.setTimeout(() => typeLine(0), 300);
-}
-startNameTypewriter();
-
 const projectDetails = {
   retention: {
     eyebrow: 'Data analytics / Business intelligence',
@@ -88,471 +31,267 @@ const projectDetails = {
     tech: ['YOLO', 'RF-DETR', 'DINOv3', 'SimCLR', 'BYOL', 'mAP', 'Precision', 'Recall', 'F1']
   }
 };
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add('show');
-  window.clearTimeout(showToast.timer);
-  showToast.timer = window.setTimeout(() => toast.classList.remove('show'), 2600);
-}
-
-if (year) year.textContent = new Date().getFullYear();
-
-menuBtn?.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('show');
-  menuBtn.setAttribute('aria-expanded', String(isOpen));
-});
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('show');
-    menuBtn?.setAttribute('aria-expanded', 'false');
-  });
-});
-
-document.querySelectorAll('.placeholder-link').forEach(link => {
-  link.addEventListener('click', event => {
-    if (link.getAttribute('href') === '#') {
-      event.preventDefault();
-      showToast(`Add your real ${link.dataset.linkName || 'profile'} URL in index.html before publishing.`);
-    }
-  });
-});
-
-document.querySelectorAll('.project-detail-btn').forEach(button => {
-  button.addEventListener('click', () => {
-    const project = projectDetails[button.dataset.project];
-    if (!project) return;
-
-    dialogContent.innerHTML = `
-      <div class="dialog-body">
-        <span class="micro-label">${project.eyebrow}</span>
-        <h2 id="dialogTitle">${project.title}</h2>
-        <p>${project.intro}</p>
-        <ul>${project.bullets.map(item => `<li>${item}</li>`).join('')}</ul>
-        <div class="dialog-tech">${project.tech.map(item => `<span>${item}</span>`).join('')}</div>
-      </div>
-    `;
-
-    projectDialog.showModal();
-  });
-});
-
-dialogClose?.addEventListener('click', () => projectDialog.close());
-projectDialog?.addEventListener('click', event => {
-  const rect = projectDialog.getBoundingClientRect();
-  const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-  if (outside) projectDialog.close();
-});
-
-backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-// IntersectionObserver is supported in modern browsers. The fallback keeps content
-// visible if it is unavailable rather than leaving sections hidden forever.
-const revealElements = document.querySelectorAll('.reveal');
-const sections = [...document.querySelectorAll('main section[id]')];
-const navAnchors = [...document.querySelectorAll('.nav-links a')];
-
-if ('IntersectionObserver' in window) {
-  document.documentElement.classList.add('js-ready');
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  revealElements.forEach(element => revealObserver.observe(element));
-
-  const navObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      navAnchors.forEach(link =>
-        link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`)
-      );
-    });
-  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
-
-  sections.forEach(section => navObserver.observe(section));
-} else {
-  revealElements.forEach(element => element.classList.add('visible'));
-}
-
-
-/* =========================================================
-   Micro-interactions (v9): classic cursor is handled in CSS,
-   with a single click sparkle and the "currently building" reveal.
-   No extra pointer-following DOM elements. Disabled for reduced motion
-   and on touch/mobile devices. Does not change any text or links.
-   ========================================================= */
-(function initRetroMicroInteractions() {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-  // Trigger the existing chips only when they enter the viewport.
-  const buildStrip = document.querySelector('.build-strip');
-  if (buildStrip) {
-    if ('IntersectionObserver' in window && !reducedMotion.matches) {
-      const stripObserver = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            buildStrip.classList.add('is-awake');
-            stripObserver.disconnect();
-            break;
-          }
-        }
-      }, { threshold: 0.2 });
-      stripObserver.observe(buildStrip);
-    } else {
-      buildStrip.classList.add('is-awake');
-    }
-  }
-
-  if (!finePointer.matches || reducedMotion.matches) return;
-
-  document.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' ||
-        reducedMotion.matches || !finePointer.matches ||
-        !event.target.closest('a, button, [role="button"]')) return;
-    const spark = document.createElement('span');
-    spark.className = 'retro-click-spark';
-    spark.setAttribute('aria-hidden', 'true');
-    spark.style.left = `${event.clientX}px`;
-    spark.style.top = `${event.clientY}px`;
-    document.body.append(spark);
-    spark.addEventListener('animationend', () => spark.remove(), { once: true });
-  });
-
-})();
-
-const previewDescriptions = {"1":'Executive overview with churn KPIs and contract comparisons',"2":'Customer segmentation by payment method, support and security',"3":'Retention campaign financial scenario comparison',"4":'Holdout logistic regression evaluation and risk deciles'};
-document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => {
- const key=button.dataset.preview;
- if (!Object.hasOwn(previewDescriptions,key)) return;
- const path=`./assets/projects/retention/${key}.png`;
- const img=document.getElementById('dashboard-preview'); img.src=path; img.alt=previewDescriptions[key];
- document.getElementById('dashboard-image-link').href=path;
- document.querySelectorAll('[data-preview]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+const previewDescriptions = {"1":'Churn rate 26.54% across 7,043 records. Month-to-month 42.71%, two-year 2.83%.',"2":'Churn by contract length. Month-to-month 42.71%, two-year 2.83%.',"3":'Retention campaign estimates depend on costs and retained revenue.',"4":'Held-out logistic regression ROC-AUC of 0.844.'};
+const preview = document.querySelector('#dashboard-preview');
+const tabs = document.querySelectorAll('[data-preview]');
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  const key = tab.dataset.preview;
+  const path = 'reports/' + key + '.svg';
+  preview.src = path;
+  preview.alt = previewDescriptions[key];
+  document.querySelector('#dashboard-image-link').href = path;
+  tabs.forEach(item => item.setAttribute('aria-pressed', String(item === tab)));
 }));
 
-/* Load GSAP before this script. Native fallback remains functional. */
-(() => {
-  function init() {
-    document.querySelectorAll('.tb').forEach(root => {
-      if (root.dataset.tbReady) return;
-      root.dataset.tbReady = 'true';
-      const cards = [...root.querySelectorAll('.tb-card')];
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const iconRoot = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/';
-      root.querySelectorAll('[data-logo]').forEach(chip => {
-        const name = chip.dataset.logo;
-        const img = document.createElement('img');
-        img.alt = ''; img.width = 18; img.height = 18;
-        img.addEventListener('error', () => img.remove(), {once:true});
-        img.src = `${iconRoot}${name}/${name}-original.svg`;
-        chip.prepend(img);
-      });
-      root.querySelectorAll('img').forEach(img => {
-        if (img.complete && !img.naturalWidth) img.remove();
-        else img.addEventListener('error', () => img.remove(), {once:true});
-      });
-      cards.forEach(card => card.addEventListener('pointermove', e => {
-        if (e.pointerType === 'touch' || reduce.matches) return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--tb-x', `${(e.clientX-r.left)/r.width*100}%`);
-        card.style.setProperty('--tb-y', `${(e.clientY-r.top)/r.height*100}%`);
-      }));
-    });
+// Desktop shell. Only one document occupies the main workspace at a time.
+const $ = selector => document.querySelector(selector);
+const apps = [...document.querySelectorAll('#workspace section')];
+const launcher = $('#launcher');
+const start = $('#start');
+const tasks = $('#tasks');
+const compact = matchMedia('(max-width: 1050px), (max-height: 650px)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const taskMap = new Map();
+const stack = [];
+const sideApp = app => ['skills', 'contact'].includes(app.id);
+let active;
+let layer = 2;
+let sound;
+
+function icon(id) {
+  return '<img alt="" src="icons/' + id + '.svg">';
+}
+function button(label, action, markup = label) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', label);
+  b.innerHTML = markup;
+  b.addEventListener('click', action);
+  return b;
+}
+function animateWindow(app, opening) {
+  if (reduced.matches) return;
+  const frames = [{opacity:0, transform:'scale(.98)'}, {opacity:1, transform:'scale(1)'}];
+  return app.animate(opening ? frames : frames.reverse(), {duration: opening ? 125 : 85});
+}
+function sync() {
+  for (const app of apps) {
+    const current = app === active;
+    const secondary = !compact.matches && active && !active.classList.contains('max');
+    const visible = stack.includes(app) && (current || (secondary &&
+      !app.classList.contains('max') && (sideApp(app) ||
+      app === stack.find(item => !sideApp(item) && !item.classList.contains('max')))));
+    app.hidden = !visible;
+    app.classList.toggle('active', current);
+    taskMap.get(app)?.setAttribute('aria-pressed', String(current));
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
-})();
-
-
-
-/* =====================================================
-   ABOUT ME — GSAP ENTRANCE ANIMATION
-   ===================================================== */
-
-(function initAboutAnimation() {
-
-    const about = document.querySelector("#about");
-
-    if (!about) return;
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reducedMotion) return;
-
-    // Keep the section functional if GSAP fails to load.
-    if (typeof window.gsap === "undefined") return;
-
-    const heading = about.querySelector(".about-intro h2");
-
-    const paragraphs = about.querySelectorAll(
-        ".about-intro p"
-    );
-
-    const divider = about.querySelector(".about-divider");
-
-    const degree = about.querySelector(".about-degree");
-
-    const stats = about.querySelectorAll(".about-stat");
-
-    const icons = about.querySelectorAll(".about-icon");
-
-    function animateAbout() {
-
-        const timeline = gsap.timeline({
-            defaults: {
-                ease: "power3.out"
-            }
-        });
-
-        // Heading
-        timeline.from(heading, {
-            opacity: 0,
-            y: 14,
-            duration: 0.45,
-            clearProps: "all"
-        });
-
-        // Introduction
-        timeline.from(paragraphs, {
-            opacity: 0,
-            y: 10,
-            duration: 0.4,
-            stagger: 0.1,
-            clearProps: "all"
-        }, "-=0.25");
-
-        // Draw the divider from left to right
-        timeline.from(divider, {
-            scaleX: 0,
-            transformOrigin: "left center",
-            duration: 0.5,
-            clearProps: "all"
-        }, "-=0.2");
-
-        // Education
-        timeline.from(degree, {
-            opacity: 0,
-            y: 10,
-            duration: 0.4,
-            clearProps: "all"
-        }, "-=0.3");
-
-        // Sequential academic card reveal
-        timeline.from(stats, {
-            opacity: 0,
-            y: 14,
-            scale: 0.98,
-            stagger: 0.12,
-            duration: 0.45,
-            clearProps: "all"
-        }, "-=0.2");
-
-        // Subtle icon entrance
-        timeline.from(icons, {
-            scale: 0.85,
-            opacity: 0,
-            stagger: 0.1,
-            duration: 0.3,
-            clearProps: "all"
-        }, "-=0.35");
-
-    }
-
-    if ("IntersectionObserver" in window) {
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        animateAbout();
-
-                        observer.disconnect();
-
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.15
-            }
-        );
-
-        observer.observe(about);
-
-    } else {
-
-        animateAbout();
-
-    }
-
-})();
-/* =========================================================
-   EXPERIENCE TIMELINE — bottom to top build
-   ========================================================= */
-/* Experience: chronological timeline, no external dependency. */
-(function initHorizontalCareer(){
-  const section=document.querySelector('#experience');
-  const track=section?.querySelector('.career-track');
-  if(!track || track.dataset.initialized) return;
-  track.dataset.initialized='true';
-  const entries=[...track.querySelectorAll('.career-entry')];
-  const dots=entries.map(e=>e.querySelector('.career-dot'));
-  const rail=track.querySelector('.career-rail');
-  const progress=track.querySelector('.career-progress');
-  const mobile=matchMedia('(max-width:760px)');
-  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  let animations=[], started=false, queued=false;
-  function measure(){
-    const t=track.getBoundingClientRect(), positions=dots.map(d=>{const r=d.getBoundingClientRect();return {x:r.left+r.width/2-t.left,y:r.top+r.height/2-t.top};});
-    const a=positions[0],b=positions.at(-1);
-    if(mobile.matches){Object.assign(rail.style,{left:`${a.x-1.5}px`,top:`${a.y}px`,width:'3px',height:`${b.y-a.y}px`});}
-    else{Object.assign(rail.style,{left:`${a.x}px`,top:`${a.y-1.5}px`,width:`${b.x-a.x}px`,height:'3px'});}
-    const axis=mobile.matches?'y':'x';
-    return positions.map(p=>(p[axis]-a[axis])/Math.max(1,b[axis]-a[axis]));
+}
+function openApp(app, focus = true) {
+  dismiss();
+  if (!taskMap.has(app)) {
+    const label = app.id === 'skills' ? 'MS-DOS Prompt' : app.dataset.title;
+    const tab = button(app.dataset.label, () => active === app ? hideApp(app) : openApp(app),
+      icon(app.id === 'skills' ? 'terminal' : app.id) + '<span>' + label + '</span>');
+    tab.title = label;
+    tasks.append(tab);
+    taskMap.set(app, tab);
   }
-  function finish(){animations.forEach(a=>a.cancel());animations=[];track.classList.remove('career-waiting');}
-  function play(){
-    started=true;finish();const ratios=measure();
-    if(reduced.matches||!progress.animate)return;
-    const axis=mobile.matches?'Y':'X', travel=1600, lead=180;
-    const animate=(el,frames,options)=>{const a=el.animate(frames,{fill:'backwards',...options});animations.push(a);return a;};
-    animate(progress,[{transform:`scale${axis}(0)`},{transform:`scale${axis}(1)`}],{duration:travel,delay:lead,easing:'linear'});
-    entries.forEach((e,i)=>{
-      const delay=i===0?0:lead+ratios[i]*travel;
-      animate(e.querySelector('.career-date'),[{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:280,delay,easing:'ease-out'});
-      animate(dots[i],[{opacity:0,scale:'.65'},{opacity:1,scale:'1'}],{duration:250,delay,easing:'ease-out'});
-      animate(e.querySelector('.career-stem'),[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:200,delay:delay+80,easing:'ease-out'});
-      animate(e.querySelector('.career-card'),[{opacity:0,translate:'0 -10px'},{opacity:1,translate:'0 0'}],{duration:450,delay:delay+170,easing:'cubic-bezier(.22,1,.36,1)'});
-    });
+  const entering = app.hidden;
+  app.getAnimations().forEach(a => a.cancel());
+  if (stack.includes(app)) stack.splice(stack.indexOf(app), 1);
+  stack.unshift(app);
+  active = app;
+  app.style.zIndex = ++layer;
+  sync();
+  if (entering) animateWindow(app, true);
+  if (focus) {
+    app.querySelector('.pane').focus({preventScroll:true});
+    beep();
   }
-  const supported=typeof progress.animate==='function';
-  function update(){
-    queued=false;
-    if(reduced.matches || !supported){finish();started=false;return;}
-    const w=section.querySelector('.career-window').getBoundingClientRect();
-    const r=track.getBoundingClientRect();
-    const vh=window.innerHeight;
-    // Reset only after the entire window has left the viewport.
-    if(w.bottom<=0 || w.top>=vh){
-      if(started){finish();started=false;}
-      track.classList.add('career-waiting');
-      return;
+}
+function hideApp(app, close = false) {
+  const finish = () => {
+    if (stack.includes(app)) stack.splice(stack.indexOf(app), 1);
+    if (close) {
+      taskMap.get(app)?.remove();
+      taskMap.delete(app);
+      restorePosition(app);
+      app.querySelector('.pane').scrollTop = 0;
+      if (app.id === 'projects') showProject();
     }
-    if(started)return;
-    const available=Math.max(1,vh-80);
-    const required=Math.min(r.height,available*(mobile.matches?.35:.72));
-    const visible=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,Math.min(80,vh*.15)));
-    // Also reveal when a tall section is entered from below.
-    if(visible>=required || track.contains(document.activeElement))play();
+    active = stack[0];
+    sync();
+    (active?.querySelector('.pane') || start).focus({preventScroll:true});
+  };
+  const animation = animateWindow(app, false);
+  if (animation) animation.onfinish = finish;
+  else finish();
+}
+function restorePosition(app) {
+  app.style.left = app.style.top = '';
+  app.classList.remove('max');
+  app.querySelector('.maximize').setAttribute('aria-label', 'Maximize');
+}
+function maximize(app) {
+  const max = app.classList.toggle('max');
+  app.querySelector('.maximize').setAttribute('aria-label', max ? 'Restore' : 'Maximize');
+  sync();
+}
+function drag(app, title) {
+  title.onpointerdown = event => {
+    if (event.target.closest('button') || event.button !== 0 || event.pointerType !== 'mouse' ||
+        app.classList.contains('max') || innerWidth <= 740) return;
+    const box = app.getBoundingClientRect();
+    const x = event.clientX - box.left, y = event.clientY - box.top;
+    title.setPointerCapture(event.pointerId);
+    title.onpointermove = move => {
+      const bound = (n, limit) => Math.max(0, Math.min(limit, n)) + 'px';
+      app.style.left = bound(move.clientX - x, $('#desktop').clientWidth - box.width);
+      app.style.top = bound(move.clientY - y, $('#desktop').clientHeight - box.height);
+    };
+    title.onlostpointercapture = () => { title.onpointermove = null; };
+  };
+  title.ondblclick = e => { if (!e.target.closest('button')) maximize(app); };
+}
+function dismiss() {
+  launcher.hidden = true;
+  start.setAttribute('aria-expanded','false');
+  document.querySelectorAll('.dropdown').forEach(item => item.remove());
+  document.querySelectorAll('.menus button').forEach(b => b.setAttribute('aria-expanded','false'));
+}
+function addMenus(app) {
+  const row = document.createElement('div');
+  row.className = 'menus';
+  const actions = {
+    File: [['Welcome', () => openApp($('#home'))],['My CV', () => openApp($('#cv'))],['Close', () => hideApp(app,true)]],
+    View: [['Maximize / Restore', () => maximize(app)],['Minimize', () => hideApp(app)],['Arrange windows', arrange]],
+    Go: apps.map(item => [item.dataset.label, () => openApp(item)]),
+    Help: [['Desktop help', () => $('dialog').showModal()]]
+  };
+  for (const [label, entries] of Object.entries(actions)) {
+    const trigger = button(label, () => {
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      dismiss();
+      if (expanded) return;
+      const list = document.createElement('div');
+      list.className = 'dropdown';
+      for (const [name,fn] of entries) list.append(button(name, () => { dismiss(); fn(); }));
+      row.append(list);
+      list.style.maxHeight = Math.max(72, app.clientHeight - row.offsetTop - row.offsetHeight - 6) + 'px';
+      list.style.left = Math.min(trigger.offsetLeft, row.clientWidth - list.offsetWidth) + 'px';
+      trigger.setAttribute('aria-expanded','true');
+      list.querySelector('button').focus();
+    }, '<u>'+label[0]+'</u>'+label.slice(1));
+    trigger.setAttribute('aria-expanded','false');
+    row.append(trigger);
   }
-  function schedule(){if(!queued){queued=true;requestAnimationFrame(update);}}
-  measure();
-  if(supported && !reduced.matches)track.classList.add('career-waiting');
-  if('ResizeObserver' in window)new ResizeObserver(()=>{measure();schedule();}).observe(track);
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(schedule,{threshold:[0,.1,.25,.5,.75,1]});
-    observer.observe(section.querySelector('.career-window'));
-    observer.observe(track);
+  app.prepend(row);
+}
+function arrange() {
+  apps.forEach(restorePosition);
+  for (const id of ['contact','skills','home']) openApp($('#'+id),false);
+  if (compact.matches) {
+    stack.splice(1);
+    sync();
   }
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',()=>{measure();schedule();},{passive:true});
-  mobile.addEventListener('change',()=>{finish();measure();schedule();});
-  reduced.addEventListener('change',()=>{finish();started=false;schedule();});
-  track.addEventListener('focusin',()=>{if(!started)play();});
-  schedule();
-})();
+}
+for (const app of apps) {
+  app.hidden = true;
+  const data = app.dataset;
+  const title = document.createElement('div');
+  title.className = 'title';
+  title.innerHTML = icon(app.id === 'skills' ? 'terminal' : data.icon) + '<strong>'+data.title+'</strong>';
+  for (const [label,fn] of [['Minimize',()=>hideApp(app)],['Maximize',()=>maximize(app)],['Close',()=>hideApp(app,true)]]) {
+    const control = button(label,fn,'<i></i>');
+    control.className = label.toLowerCase();
+    title.append(control);
+  }
+  if (app.id !== 'skills') addMenus(app);
+  app.prepend(title);
+  const status = document.createElement('div');
+  status.className = 'status';
+  status.textContent = data.status;
+  app.append(status);
+  app.addEventListener('pointerdown', () => { if (active !== app) openApp(app,false); },true);
+  app.addEventListener('focusin', () => { if (active !== app) openApp(app,false); });
+  drag(app,title);
+  const launch = () => openApp(app);
+  const markup = icon(data.icon)+'<span>'+data.label+'</span>';
+  launcher.append(button(data.label,launch,markup));
+  if (app.id !== 'home') {
+    const shortcut = button(data.label,launch,markup);
+    shortcut.addEventListener('dblclick',launch);
+    $('#shortcuts').append(shortcut);
+  }
+}
+launcher.append(button('Arrange windows', arrange));
+start.onclick = () => {
+  const expand = launcher.hidden;
+  dismiss();
+  launcher.hidden = !expand;
+  start.setAttribute('aria-expanded',String(expand));
+  if (expand) launcher.querySelector('button').focus();
+};
+document.addEventListener('pointerdown', event => {
+  if (!event.target.closest('#launcher,#start,.menus')) dismiss();
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const origin = !launcher.hidden ? start : $('.menus [aria-expanded=true]');
+  dismiss();
+  origin?.focus();
+});
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openApp($('#'+b.dataset.open)));
+$('.skip').onclick = event => { event.preventDefault(); openApp($('#home')); };
+window.addEventListener('resize', () => {
+  for (const app of apps) app.style.left = app.style.top = '';
+  sync();
+});
 
-
-/* Research card spread — optional GSAP ScrollTrigger + native scroll fallback. */
-(() => {
-  function initResearchSpread() {
-    const root = document.querySelector('#research.research-spread');
-    if (!root || root.dataset.rsReady) return;
-    const scene = root.querySelector('.rs-scene');
-    const heading = root.querySelector('.rs-heading');
-    const deck = root.querySelector('.rs-deck');
-    const cards = [...root.querySelectorAll('.rs-card')];
-    if (!scene || !heading || !deck || !cards.length) return;
-    root.dataset.rsReady = 'true';
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const compact = matchMedia('(max-width: 480px)');
-    const clamp = (x) => Math.min(1, Math.max(0,x));
-    const smooth = (x) => { x=clamp(x); return x*x*(3-2*x); };
-    let offsets = [], headingX = 0, progress = 1, frame = 0, trigger = null;
-    let resizeFrame = 0, target = 1, lastTick = 0;
-    function measure() {
-      headingX = Math.max(0,(scene.clientWidth-heading.offsetWidth)/2-heading.offsetLeft);
-      const cols = getComputedStyle(deck).gridTemplateColumns.split(/\s+/).length;
-      offsets = cards.map((card,i) => {
-        // Desktop: one centered overlapping deck. Tablet: one deck per row.
-        const rowStart = Math.floor(i/cols)*cols;
-        const rowCount = Math.min(cols,cards.length-rowStart);
-        const layer = i-rowStart-(rowCount-1)/2;
-        return {x:deck.clientWidth/2-card.offsetLeft-card.offsetWidth/2+layer*16,
-                y:layer*2};
-      });
-    }
-    function clearMotion() {
-      heading.style.transform='';
-      cards.forEach(card=>{card.style.transform='';card.style.zIndex='';});
-      scene.classList.remove('rs-moving');
-    }
-    function render(value) {
-      progress=clamp(value);
-      if(reduced.matches || compact.matches || progress===1){clearMotion();return;}
-      progress=clamp(progress/.85);
-      if(progress===1){clearMotion();return;}
-      const h=smooth(progress/.92);
-      heading.style.transform=`translate3d(${headingX*(1-h)}px,0,0)`;
-      scene.classList.add('rs-moving');
-      cards.forEach((card,i)=>{
-        const spread=smooth((progress-i*.035)/(1-i*.035));
-        const offset=offsets[i]||{x:0,y:0};
-        const remain=1-spread;
-        card.style.transform=`translate3d(${offset.x*remain}px,${offset.y*remain}px,0) scale(${1-.045*remain})`;
-        card.style.zIndex=String(cards.length-i);
-      });
-    }
-    const inner=root.querySelector('.rs-inner');
-    function readTarget(){
-      const distance=root.clientHeight-inner.offsetHeight-parseFloat(getComputedStyle(root).paddingTop)-parseFloat(getComputedStyle(root).paddingBottom);
-      return clamp((inner.getBoundingClientRect().top-root.getBoundingClientRect().top-parseFloat(getComputedStyle(root).paddingTop))/Math.max(1,distance));
-    }
-    function requestUpdate(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;render(readTarget());});}
-    function stop(){
-      window.removeEventListener('scroll',requestUpdate);
-      if(frame){cancelAnimationFrame(frame);frame=0;}
-      root.classList.remove('rs-pinned');
-    }
-    function setup(){
-      stop();measure();
-      if(reduced.matches||compact.matches){render(1);return;}
-      root.classList.add('rs-pinned');
-      measure();
-      window.addEventListener('scroll',requestUpdate,{passive:true});
-      render(readTarget());
-    }
-    function onResize(){
-      if(resizeFrame)cancelAnimationFrame(resizeFrame);
-      resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;measure();if(reduced.matches||compact.matches)render(1);else requestUpdate();});
-    }
-    window.addEventListener('resize',onResize,{passive:true});
-    if('ResizeObserver' in window) new ResizeObserver(onResize).observe(deck);
-    [reduced,compact].forEach(q=>{if(q.addEventListener)q.addEventListener('change',setup);else if(q.addListener)q.addListener(setup);});
-    if(document.fonts && document.fonts.ready)document.fonts.ready.then(onResize);
-    setup();
+// Project files share the directory's window and retain their report tabs.
+function showProject(key) {
+  const project = projectDetails[key];
+  const app = $('#projects');
+  app.querySelector('.directory').hidden = !!project;
+  app.querySelector('.title strong').textContent = project?.title || 'Projects';
+  app.querySelector('.status').textContent = project?.eyebrow || '3 object(s)';
+  app.classList.toggle('reading', !!project);
+  for (const article of app.querySelectorAll('article')) article.hidden = article.id !== key;
+  app.querySelector('.pane').scrollTop = 0;
+  if (project) {
+    const details = $('#'+key+' .details');
+    details.innerHTML = '<p>'+project.intro+'</p><h3>Technologies</h3><p>'+project.tech.join(', ')+'</p><h3>Technical contributions</h3><ul>'+
+      project.bullets.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
+    $('#'+key+' .back').focus({preventScroll:true});
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initResearchSpread,{once:true});else initResearchSpread();
-})();
+}
+for (const b of document.querySelectorAll('[data-project]')) b.onclick = () => showProject(b.dataset.project);
+for (const b of document.querySelectorAll('.back')) b.onclick = () => {
+  const key = b.parentElement.id;
+  showProject();
+  $('[data-project="'+key+'"]').focus();
+};
+
+function clock() {
+  const now = new Date();
+  $('time').textContent = now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  $('time').title = now.toLocaleDateString(undefined,{dateStyle:'full'});
+}
+function beep() {
+  if (!sound || $('#audio').getAttribute('aria-pressed') !== 'true') return;
+  const osc = sound.createOscillator(), gain = sound.createGain();
+  osc.connect(gain).connect(sound.destination);
+  osc.frequency.value = 660;
+  gain.gain.setValueAtTime(.035,sound.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.0001,sound.currentTime+.09);
+  osc.start(); osc.stop(sound.currentTime+.1);
+}
+$('#audio').onclick = () => {
+  sound ??= new AudioContext();
+  const enabled = $('#audio').getAttribute('aria-pressed') !== 'true';
+  $('#audio').setAttribute('aria-pressed',String(enabled));
+  beep();
+};
+clock();
+setInterval(clock,1000);
+arrange();

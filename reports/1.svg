@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" fill="#322018">
+ <path fill="#eee4ce" d="M0 0h720v420H0z"/>
+ <text x="36" y="50" font-family="monospace" font-size="20">01 / CHURN OVERVIEW</text>
+ <path stroke="#3b291b" d="M36 72h648M36 235h648"/>
+ <text x="36" y="158" font-size="65" font-family="Georgia,serif" fill="#963417">26.54%</text>
+ <g font-family="Arial,sans-serif" font-size="23">
+ <text x="36" y="203">Churn rate across 7,043 customer records</text><g transform="translate(36 298)"><text>Month-to-month</text><path fill="#b5431b" d="M224 -22h298.97v25H224Z"/><text x="648" text-anchor="end">42.71%</text></g><g transform="translate(36 370)"><text>Two-year contract</text><path fill="#626329" d="M224 -22h19.810000000000002v25H224Z"/><text x="648" text-anchor="end">2.83%</text></g></g></svg>
